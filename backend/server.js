@@ -57,8 +57,10 @@ app.use(async (req, res, next) => {
   }
 });
 
+// Routes
 app.use("/api/products", productRoutes);
 
+// Production deployment settings
 if (process.env.NODE_ENV === "production") {
   // server our react app
   app.use(express.static(path.join(__dirname, "/frontend/dist")));
